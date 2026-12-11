@@ -10,6 +10,9 @@ Limits (fixed in `cgroup.go`): 64 MiB memory, 20 processes, 50% of one CPU.
 ```sh
 go build -o mini .
 
+# get an Alpine rootfs tarball (not checked in)
+docker export $(docker create alpine) -o alpine.tar
+
 mkdir alpine && tar xf alpine.tar -C alpine
 
 sudo ./mini run ./alpine /bin/sh
